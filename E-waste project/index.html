@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Waste Plastic Management System - Turn Your Waste into Rewards</title>
+  <meta name="description" content="Eco-friendly e-waste and plastic recycling with doorstep collection. Get cash rewards for your electronic waste, plastic bottles, and more.">
+  <meta name="keywords" content="e-waste recycling, plastic waste management, eco rewards, doorstep collection, electronic waste">
+  <script src="/_sdk/data_sdk.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.6s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .pulse-button {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body class="min-h-full bg-gray-50 font-sans">
+  <header class="bg-white shadow-lg sticky top-0 z-50">
+   <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16">
+     <div class="flex items-center">
+      <div class="text-2xl font-bold text-green-600" id="company-name">
+       E-Waste Plastic Management System
+      </div>
+     </div>
+     <div class="hidden md:block">
+      <div class="ml-10 flex items-baseline space-x-4"><button onclick="showSection('home')" class="nav-btn text-gray-700 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Home</button> <button onclick="showSection('categories')" class="nav-btn text-gray-700 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Categories</button> <button onclick="showSection('submit')" class="nav-btn text-gray-700 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Submit Waste</button> <button onclick="showSection('rewards')" class="nav-btn text-gray-700 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Rewards</button> <button onclick="showSection('about')" class="nav-btn text-gray-700 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">About</button> <button onclick="showSection('contact')" class="nav-btn text-gray-700 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Contact</button>
+      </div>
+     </div>
+     <div class="md:hidden"><button onclick="toggleMobileMenu()" class="text-gray-700 hover:text-green-600 focus:outline-none">
+       <svg class="h-6 w-6" fill="none" viewbox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+       </svg></button>
+     </div>
+    </div>
+    <div id="mobile-menu" class="md:hidden hidden">
+     <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white border-t"><button onclick="showSection('home')" class="nav-btn block text-gray-700 hover:text-green-600 px-3 py-2 rounded-md text-base font-medium w-full text-left">Home</button> <button onclick="showSection('categories')" class="nav-btn block text-gray-700 hover:text-green-600 px-3 py-2 rounded-md text-base font-medium w-full text-left">Categories</button> <button onclick="showSection('submit')" class="nav-btn block text-gray-700 hover:text-green-600 px-3 py-2 rounded-md text-base font-medium w-full text-left">Submit Waste</button> <button onclick="showSection('rewards')" class="nav-btn block text-gray-700 hover:text-green-600 px-3 py-2 rounded-md text-base font-medium w-full text-left">Rewards</button> <button onclick="showSection('about')" class="nav-btn block text-gray-700 hover:text-green-600 px-3 py-2 rounded-md text-base font-medium w-full text-left">About</button> <button onclick="showSection('contact')" class="nav-btn block text-gray-700 hover:text-green-600 px-3 py-2 rounded-md text-base font-medium w-full text-left">Contact</button>
+     </div>
+    </div>
+   </nav>
+  </header>
+  <main class="min-h-full"><!-- Home Section -->
+   <section id="home" class="section-content"><!-- Hero Banner -->
+    <div class="gradient-bg text-white">
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div class="text-center fade-in">
+       <h1 class="text-4xl md:text-6xl font-bold mb-6" id="hero-tagline">Turn Your E-Waste into Rewards!</h1>
+       <p class="text-xl md:text-2xl mb-8 opacity-90">Eco-friendly doorstep collection with instant cash rewards</p><button onclick="showSection('submit')" class="bg-white text-green-600 px-8 py-4 rounded-full text-lg font-semibold hover:bg-gray-100 transition-colors pulse-button"> Get Started Now </button>
+      </div>
+     </div>
+    </div><!-- How It Works -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+     <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">How It Works</h2>
+      <p class="text-lg text-gray-600">Simple 5-step process to turn your waste into rewards</p>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-5 gap-8">
+      <div class="text-center fade-in">
+       <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4"><span class="text-2xl">📱</span>
+       </div>
+       <h3 class="font-semibold text-gray-800 mb-2">Step 1</h3>
+       <p class="text-gray-600">Select waste type</p>
+      </div>
+      <div class="text-center fade-in">
+       <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4"><span class="text-2xl">⚖️</span>
+       </div>
+       <h3 class="font-semibold text-gray-800 mb-2">Step 2</h3>
+       <p class="text-gray-600">Enter approx. weight</p>
+      </div>
+      <div class="text-center fade-in">
+       <div class="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4"><span class="text-2xl">📝</span>
+       </div>
+       <h3 class="font-semibold text-gray-800 mb-2">Step 3</h3>
+       <p class="text-gray-600">Submit details</p>
+      </div>
+      <div class="text-center fade-in">
+       <div class="bg-orange-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4"><span class="text-2xl">🚚</span>
+       </div>
+       <h3 class="font-semibold text-gray-800 mb-2">Step 4</h3>
+       <p class="text-gray-600">Courier collects</p>
+      </div>
+      <div class="text-center fade-in">
+       <div class="bg-yellow-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4"><span class="text-2xl">💰</span>
+       </div>
+       <h3 class="font-semibold text-gray-800 mb-2">Step 5</h3>
+       <p class="text-gray-600">Get rewards</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Categories Section -->
+   <section id="categories" class="section-content hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+     <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Waste Categories</h2>
+      <p class="text-lg text-gray-600">We accept various types of electronic and plastic waste</p>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <div class="bg-white rounded-lg shadow-md p-6 card-hover">
+       <div class="text-center">
+        <div class="text-4xl mb-4">
+         🍶
+        </div>
+        <h3 class="font-semibold text-gray-800 mb-2">Plastic Bottles</h3>
+        <p class="text-gray-600 text-sm mb-4">Water bottles, juice containers, and other plastic bottles</p><button onclick="selectCategory('Plastic Bottles')" class="bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-700 transition-colors w-full">Select</button>
+       </div>
+      </div>
+      <div class="bg-white rounded-lg shadow-md p-6 card-hover">
+       <div class="text-center">
+        <div class="text-4xl mb-4">
+         📱
+        </div>
+        <h3 class="font-semibold text-gray-800 mb-2">Old Mobiles</h3>
+        <p class="text-gray-600 text-sm mb-4">Smartphones, feature phones, and accessories</p><button onclick="selectCategory('Old Mobiles')" class="bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-700 transition-colors w-full">Select</button>
+       </div>
+      </div>
+      <div class="bg-white rounded-lg shadow-md p-6 card-hover">
+       <div class="text-center">
+        <div class="text-4xl mb-4">
+         💻
+        </div>
+        <h3 class="font-semibold text-gray-800 mb-2">Laptops</h3>
+        <p class="text-gray-600 text-sm mb-4">Old laptops, notebooks, and computer parts</p><button onclick="selectCategory('Laptops')" class="bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-700 transition-colors w-full">Select</button>
+       </div>
+      </div>
+      <div class="bg-white rounded-lg shadow-md p-6 card-hover">
+       <div class="text-center">
+        <div class="text-4xl mb-4">
+         🔌
+        </div>
+        <h3 class="font-semibold text-gray-800 mb-2">Circuit Boards</h3>
+        <p class="text-gray-600 text-sm mb-4">PCBs, motherboards, and electronic components</p><button onclick="selectCategory('Circuit Boards')" class="bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-700 transition-colors w-full">Select</button>
+       </div>
+      </div>
+      <div class="bg-white rounded-lg shadow-md p-6 card-hover">
+       <div class="text-center">
+        <div class="text-4xl mb-4">
+         🔋
+        </div>
+        <h3 class="font-semibold text-gray-800 mb-2">Batteries</h3>
+        <p class="text-gray-600 text-sm mb-4">Phone batteries, laptop batteries, and power banks</p><button onclick="selectCategory('Batteries')" class="bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-700 transition-colors w-full">Select</button>
+       </div>
+      </div>
+      <div class="bg-white rounded-lg shadow-md p-6 card-hover">
+       <div class="text-center">
+        <div class="text-4xl mb-4">
+         🔌
+        </div>
+        <h3 class="font-semibold text-gray-800 mb-2">Wires &amp; Cables</h3>
+        <p class="text-gray-600 text-sm mb-4">Charging cables, data cables, and electrical wires</p><button onclick="selectCategory('Wires &amp; Cables')" class="bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-700 transition-colors w-full">Select</button>
+       </div>
+      </div>
+      <div class="bg-white rounded-lg shadow-md p-6 card-hover">
+       <div class="text-center">
+        <div class="text-4xl mb-4">
+         🥤
+        </div>
+        <h3 class="font-semibold text-gray-800 mb-2">Kitchen Plastic Items</h3>
+        <p class="text-gray-600 text-sm mb-4">Containers, utensils, and kitchen plastic waste</p><button onclick="selectCategory('Kitchen Plastic Items')" class="bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-700 transition-colors w-full">Select</button>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Submit Form Section -->
+   <section id="submit" class="section-content hidden">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+     <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Submit Your Waste</h2>
+      <p class="text-lg text-gray-600">Fill out the form below and we'll collect from your doorstep</p>
+     </div>
+     <div class="bg-white rounded-lg shadow-lg p-8">
+      <form id="waste-form" class="space-y-6">
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div><label for="name" class="block text-sm font-medium text-gray-700 mb-2">Full Name</label> <input type="text" id="name" name="name" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
+        </div>
+        <div><label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label> <input type="email" id="email" name="email" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
+        </div>
+       </div>
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div><label for="phone" class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label> <input type="tel" id="phone" name="phone" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
+        </div>
+        <div><label for="waste-type" class="block text-sm font-medium text-gray-700 mb-2">Waste Type</label> <select id="waste-type" name="waste-type" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"> <option value="">Select waste type</option> <option value="Plastic Bottles">Plastic Bottles</option> <option value="Old Mobiles">Old Mobiles</option> <option value="Laptops">Laptops</option> <option value="Circuit Boards">Circuit Boards</option> <option value="Batteries">Batteries</option> <option value="Wires &amp; Cables">Wires &amp; Cables</option> <option value="Kitchen Plastic Items">Kitchen Plastic Items</option> </select>
+        </div>
+       </div>
+       <div><label for="address" class="block text-sm font-medium text-gray-700 mb-2">Pickup Address</label> <textarea id="address" name="address" rows="3" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="Enter your complete address for pickup"></textarea>
+       </div>
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div><label for="weight" class="block text-sm font-medium text-gray-700 mb-2">Approximate Weight (kg)</label> <input type="number" id="weight" name="weight" min="0.1" step="0.1" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
+        </div>
+        <div><label for="reward-preference" class="block text-sm font-medium text-gray-700 mb-2">Reward Preference</label> <select id="reward-preference" name="reward-preference" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"> <option value="">Select preference</option> <option value="Cash">Cash</option> <option value="Reward Points">Reward Points</option> </select>
+        </div>
+       </div>
+       <div><label for="waste-image" class="block text-sm font-medium text-gray-700 mb-2">Upload Image (Optional)</label> <input type="file" id="waste-image" name="waste-image" accept="image/*" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
+       </div>
+       <div class="text-center"><button type="submit" id="submit-btn" class="bg-green-600 text-white px-8 py-3 rounded-md text-lg font-semibold hover:bg-green-700 transition-colors"> Submit Waste Request </button>
+       </div>
+      </form>
+      <div id="success-message" class="hidden mt-6 p-4 bg-green-100 border border-green-400 text-green-700 rounded-md text-center">
+       <h3 class="font-semibold mb-2">Thank You!</h3>
+       <p>Our courier partner will contact you soon for pickup.</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Rewards Section -->
+   <section id="rewards" class="section-content hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+     <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Reward System</h2>
+      <p class="text-lg text-gray-600">Earn cash or points for your contribution to the environment</p>
+     </div>
+     <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <div class="bg-white rounded-lg shadow-lg p-8">
+       <h3 class="text-2xl font-bold text-gray-800 mb-6">Cash Rewards (₹ per kg)</h3>
+       <div class="space-y-4">
+        <div class="flex justify-between items-center p-3 bg-gray-50 rounded-md"><span class="font-medium">Plastic Bottles</span> <span class="text-green-600 font-bold">₹15/kg</span>
+        </div>
+        <div class="flex justify-between items-center p-3 bg-gray-50 rounded-md"><span class="font-medium">Old Mobiles</span> <span class="text-green-600 font-bold">₹200/piece</span>
+        </div>
+        <div class="flex justify-between items-center p-3 bg-gray-50 rounded-md"><span class="font-medium">Laptops</span> <span class="text-green-600 font-bold">₹500/piece</span>
+        </div>
+        <div class="flex justify-between items-center p-3 bg-gray-50 rounded-md"><span class="font-medium">Circuit Boards</span> <span class="text-green-600 font-bold">₹300/kg</span>
+        </div>
+        <div class="flex justify-between items-center p-3 bg-gray-50 rounded-md"><span class="font-medium">Batteries</span> <span class="text-green-600 font-bold">₹50/kg</span>
+        </div>
+        <div class="flex justify-between items-center p-3 bg-gray-50 rounded-md"><span class="font-medium">Wires &amp; Cables</span> <span class="text-green-600 font-bold">₹80/kg</span>
+        </div>
+        <div class="flex justify-between items-center p-3 bg-gray-50 rounded-md"><span class="font-medium">Kitchen Plastic</span> <span class="text-green-600 font-bold">₹12/kg</span>
+        </div>
+       </div>
+      </div>
+      <div class="bg-white rounded-lg shadow-lg p-8">
+       <h3 class="text-2xl font-bold text-gray-800 mb-6">Top Recyclers This Month</h3>
+       <div class="space-y-4">
+        <div class="flex items-center p-3 bg-yellow-50 rounded-md border-l-4 border-yellow-400"><span class="text-2xl mr-3">🥇</span>
+         <div>
+          <div class="font-semibold">
+           Rahul Sharma
+          </div>
+          <div class="text-sm text-gray-600">
+           45.2 kg recycled
+          </div>
+         </div>
+        </div>
+        <div class="flex items-center p-3 bg-gray-50 rounded-md border-l-4 border-gray-400"><span class="text-2xl mr-3">🥈</span>
+         <div>
+          <div class="font-semibold">
+           Priya Patel
+          </div>
+          <div class="text-sm text-gray-600">
+           38.7 kg recycled
+          </div>
+         </div>
+        </div>
+        <div class="flex items-center p-3 bg-orange-50 rounded-md border-l-4 border-orange-400"><span class="text-2xl mr-3">🥉</span>
+         <div>
+          <div class="font-semibold">
+           Amit Kumar
+          </div>
+          <div class="text-sm text-gray-600">
+           32.1 kg recycled
+          </div>
+         </div>
+        </div>
+       </div>
+       <div class="mt-8 p-4 bg-blue-50 rounded-md">
+        <h4 class="font-semibold text-blue-800 mb-2">Reward Points System</h4>
+        <p class="text-blue-700 text-sm">Earn 10 points per ₹1 value. Redeem points for:</p>
+        <ul class="text-blue-700 text-sm mt-2 space-y-1">
+         <li>• Amazon vouchers (1000 points = ₹100)</li>
+         <li>• Flipkart vouchers (1000 points = ₹100)</li>
+         <li>• Mobile recharge (500 points = ₹50)</li>
+         <li>• Eco-friendly products</li>
+        </ul>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- About Section -->
+   <section id="about" class="section-content hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+     <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">About Us</h2>
+      <p class="text-lg text-gray-600">Leading the way in sustainable waste management</p>
+     </div>
+     <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div>
+       <h3 class="text-2xl font-bold text-gray-800 mb-4">Our Mission</h3>
+       <p class="text-gray-600 mb-6">To reduce electronic and plastic waste through convenient doorstep recycling services, making environmental responsibility accessible to everyone while providing fair compensation for waste contributors.</p>
+       <h3 class="text-2xl font-bold text-gray-800 mb-4">Our Vision</h3>
+       <p class="text-gray-600 mb-6">A cleaner, greener future where electronic and plastic waste is efficiently recycled, contributing to a circular economy and sustainable environment for generations to come.</p>
+       <div class="grid grid-cols-2 gap-4 mt-8">
+        <div class="text-center p-4 bg-green-50 rounded-lg">
+         <div class="text-2xl font-bold text-green-600">
+          10,000+
+         </div>
+         <div class="text-sm text-gray-600">
+          Items Recycled
+         </div>
+        </div>
+        <div class="text-center p-4 bg-blue-50 rounded-lg">
+         <div class="text-2xl font-bold text-blue-600">
+          5,000+
+         </div>
+         <div class="text-sm text-gray-600">
+          Happy Customers
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="bg-gradient-to-br from-green-400 to-blue-500 rounded-lg p-8 text-white">
+       <h3 class="text-2xl font-bold mb-6">Why Choose Us?</h3>
+       <div class="space-y-4">
+        <div class="flex items-start"><span class="text-2xl mr-3">🚚</span>
+         <div>
+          <h4 class="font-semibold">Doorstep Collection</h4>
+          <p class="text-sm opacity-90">Convenient pickup from your location</p>
+         </div>
+        </div>
+        <div class="flex items-start"><span class="text-2xl mr-3">💰</span>
+         <div>
+          <h4 class="font-semibold">Fair Pricing</h4>
+          <p class="text-sm opacity-90">Competitive rates for all waste types</p>
+         </div>
+        </div>
+        <div class="flex items-start"><span class="text-2xl mr-3">🌱</span>
+         <div>
+          <h4 class="font-semibold">Eco-Friendly</h4>
+          <p class="text-sm opacity-90">Responsible recycling practices</p>
+         </div>
+        </div>
+        <div class="flex items-start"><span class="text-2xl mr-3">⚡</span>
+         <div>
+          <h4 class="font-semibold">Quick Service</h4>
+          <p class="text-sm opacity-90">Fast response and collection</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div><!-- FAQ Section -->
+     <div class="mt-16">
+      <h3 class="text-2xl font-bold text-gray-800 mb-8 text-center">Frequently Asked Questions</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+       <div class="bg-white rounded-lg shadow-md p-6">
+        <h4 class="font-semibold text-gray-800 mb-2">How quickly do you collect waste?</h4>
+        <p class="text-gray-600 text-sm">We typically collect within 24-48 hours of your submission, depending on your location.</p>
+       </div>
+       <div class="bg-white rounded-lg shadow-md p-6">
+        <h4 class="font-semibold text-gray-800 mb-2">Is there a minimum weight requirement?</h4>
+        <p class="text-gray-600 text-sm">No minimum weight required. We accept any quantity of waste you have.</p>
+       </div>
+       <div class="bg-white rounded-lg shadow-md p-6">
+        <h4 class="font-semibold text-gray-800 mb-2">How do I receive my payment?</h4>
+        <p class="text-gray-600 text-sm">Payments are made via UPI, bank transfer, or reward points as per your preference.</p>
+       </div>
+       <div class="bg-white rounded-lg shadow-md p-6">
+        <h4 class="font-semibold text-gray-800 mb-2">What happens to the recycled waste?</h4>
+        <p class="text-gray-600 text-sm">All waste is processed through certified recycling facilities following environmental guidelines.</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Contact Section -->
+   <section id="contact" class="section-content hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+     <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Contact Us</h2>
+      <p class="text-lg text-gray-600">Get in touch with our support team</p>
+     </div>
+     <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <div class="bg-white rounded-lg shadow-lg p-8">
+       <h3 class="text-2xl font-bold text-gray-800 mb-6">Send us a Message</h3>
+       <form id="contact-form" class="space-y-6">
+        <div><label for="contact-name" class="block text-sm font-medium text-gray-700 mb-2">Name</label> <input type="text" id="contact-name" name="contact-name" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
+        </div>
+        <div><label for="contact-email" class="block text-sm font-medium text-gray-700 mb-2">Email</label> <input type="email" id="contact-email" name="contact-email" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
+        </div>
+        <div><label for="contact-subject" class="block text-sm font-medium text-gray-700 mb-2">Subject</label> <input type="text" id="contact-subject" name="contact-subject" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
+        </div>
+        <div><label for="contact-message" class="block text-sm font-medium text-gray-700 mb-2">Message</label> <textarea id="contact-message" name="contact-message" rows="4" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"></textarea>
+        </div><button type="submit" class="bg-green-600 text-white px-6 py-3 rounded-md font-semibold hover:bg-green-700 transition-colors w-full"> Send Message </button>
+       </form>
+       <div id="contact-success" class="hidden mt-6 p-4 bg-green-100 border border-green-400 text-green-700 rounded-md text-center">
+        <p>Thank you for your message! We'll get back to you soon.</p>
+       </div>
+      </div>
+      <div class="space-y-8">
+       <div class="bg-white rounded-lg shadow-lg p-8">
+        <h3 class="text-2xl font-bold text-gray-800 mb-6">Contact Information</h3>
+        <div class="space-y-4">
+         <div class="flex items-center"><span class="text-2xl mr-4">📞</span>
+          <div>
+           <div class="font-semibold text-gray-800">
+            Helpline
+           </div>
+           <div class="text-gray-600" id="helpline-number">
+            +91 98765 43210
+           </div>
+          </div>
+         </div>
+         <div class="flex items-center"><span class="text-2xl mr-4">📧</span>
+          <div>
+           <div class="font-semibold text-gray-800">
+            Email
+           </div>
+           <div class="text-gray-600" id="contact-email-display">
+            support@ewaste.com
+           </div>
+          </div>
+         </div>
+         <div class="flex items-center"><span class="text-2xl mr-4">🕒</span>
+          <div>
+           <div class="font-semibold text-gray-800">
+            Working Hours
+           </div>
+           <div class="text-gray-600">
+            Mon - Sat: 9:00 AM - 6:00 PM
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+       <div class="bg-green-600 rounded-lg p-8 text-white text-center">
+        <h3 class="text-xl font-bold mb-4">WhatsApp Support</h3>
+        <p class="mb-4">Get instant help on WhatsApp</p><button onclick="openWhatsApp()" class="bg-white text-green-600 px-6 py-3 rounded-md font-semibold hover:bg-gray-100 transition-colors"> Chat on WhatsApp </button>
+       </div>
+       <div class="bg-blue-600 rounded-lg p-8 text-white text-center">
+        <h3 class="text-xl font-bold mb-4">Become a Collector</h3>
+        <p class="mb-4">Join our courier partner network</p><button onclick="showSection('submit')" class="bg-white text-blue-600 px-6 py-3 rounded-md font-semibold hover:bg-gray-100 transition-colors"> Apply Now </button>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+  </main>
+  <footer class="bg-gray-800 text-white py-12">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+     <div>
+      <h3 class="text-lg font-semibold mb-4" id="footer-company-name">E-Waste Plastic Management System</h3>
+      <p class="text-gray-400 text-sm">Making recycling rewarding and accessible for everyone.</p>
+     </div>
+     <div>
+      <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+      <div class="space-y-2"><button onclick="showSection('home')" class="block text-gray-400 hover:text-white text-sm">Home</button> <button onclick="showSection('categories')" class="block text-gray-400 hover:text-white text-sm">Categories</button> <button onclick="showSection('submit')" class="block text-gray-400 hover:text-white text-sm">Submit Waste</button> <button onclick="showSection('rewards')" class="block text-gray-400 hover:text-white text-sm">Rewards</button>
+      </div>
+     </div>
+     <div>
+      <h4 class="text-lg font-semibold mb-4">Services</h4>
+      <div class="space-y-2">
+       <div class="text-gray-400 text-sm">
+        Doorstep Collection
+       </div>
+       <div class="text-gray-400 text-sm">
+        Cash Rewards
+       </div>
+       <div class="text-gray-400 text-sm">
+        Eco-friendly Recycling
+       </div>
+       <div class="text-gray-400 text-sm">
+        24/7 Support
+       </div>
+      </div>
+     </div>
+     <div>
+      <h4 class="text-lg font-semibold mb-4">Contact</h4>
+      <div class="space-y-2">
+       <div class="text-gray-400 text-sm" id="footer-phone">
+        +91 98765 43210
+       </div>
+       <div class="text-gray-400 text-sm" id="footer-email">
+        support@ewaste.com
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+     <p class="text-gray-400 text-sm">© 2024 E-Waste Plastic Management System. All rights reserved.</p>
+    </div>
+   </div>
+  </footer>
+  <script>
+        // Global variables
+        let currentRecordCount = 0;
+        let allSubmissions = [];
+        
+        // Default configuration
+        const defaultConfig = {
+            company_name: "E-Waste Plastic Management System",
+            hero_tagline: "Turn Your E-Waste into Rewards!",
+            helpline_number: "+91 98765 43210",
+            contact_email: "support@ewaste.com"
+        };
+
+        // Data handler for SDK
+        const dataHandler = {
+            onDataChanged(data) {
+                allSubmissions = data;
+                currentRecordCount = data.length;
+                // Update any UI elements that show submission count if needed
+            }
+        };
+
+        // Initialize SDKs
+        async function initializeApp() {
+            // Initialize Data SDK
+            if (window.dataSdk) {
+                const initResult = await window.dataSdk.init(dataHandler);
+                if (!initResult.isOk) {
+                    console.error("Failed to initialize data SDK");
+                }
+            }
+
+            // Initialize Element SDK
+            if (window.elementSdk) {
+                await window.elementSdk.init({
+                    defaultConfig,
+                    onConfigChange: async (config) => {
+                        // Update company name
+                        const companyName = config.company_name || defaultConfig.company_name;
+                        document.getElementById('company-name').textContent = companyName;
+                        document.getElementById('footer-company-name').textContent = companyName;
+                        
+                        // Update hero tagline
+                        const heroTagline = config.hero_tagline || defaultConfig.hero_tagline;
+                        document.getElementById('hero-tagline').textContent = heroTagline;
+                        
+                        // Update contact information
+                        const helplineNumber = config.helpline_number || defaultConfig.helpline_number;
+                        document.getElementById('helpline-number').textContent = helplineNumber;
+                        document.getElementById('footer-phone').textContent = helplineNumber;
+                        
+                        const contactEmail = config.contact_email || defaultConfig.contact_email;
+                        document.getElementById('contact-email-display').textContent = contactEmail;
+                        document.getElementById('footer-email').textContent = contactEmail;
+                    },
+                    mapToCapabilities: (config) => ({
+                        recolorables: [],
+                        borderables: [],
+                        fontEditable: undefined,
+                        fontSizeable: undefined
+                    }),
+                    mapToEditPanelValues: (config) => new Map([
+                        ["company_name", config.company_name || defaultConfig.company_name],
+                        ["hero_tagline", config.hero_tagline || defaultConfig.hero_tagline],
+                        ["helpline_number", config.helpline_number || defaultConfig.helpline_number],
+                        ["contact_email", config.contact_email || defaultConfig.contact_email]
+                    ])
+                });
+            }
+        }
+
+        // Navigation functions
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section-content');
+            sections.forEach(section => section.classList.add('hidden'));
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.remove('hidden');
+            
+            // Update navigation active state
+            const navButtons = document.querySelectorAll('.nav-btn');
+            navButtons.forEach(btn => btn.classList.remove('text-green-600', 'font-semibold'));
+            
+            // Close mobile menu
+            document.getElementById('mobile-menu').classList.add('hidden');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        function selectCategory(category) {
+            // Set the waste type in the form
+            document.getElementById('waste-type').value = category;
+            // Navigate to submit form
+            showSection('submit');
+        }
+
+        // Form submission handler
+        async function handleWasteSubmission(event) {
+            event.preventDefault();
+            
+            // Check record limit
+            if (currentRecordCount >= 999) {
+                showInlineMessage('submit', 'Maximum limit of 999 submissions reached. Please contact support.', 'error');
+                return;
+            }
+            
+            const submitBtn = document.getElementById('submit-btn');
+            const originalText = submitBtn.textContent;
+            
+            // Show loading state
+            submitBtn.textContent = 'Submitting...';
+            submitBtn.disabled = true;
+            
+            try {
+                const formData = new FormData(event.target);
+                const submissionData = {
+                    name: formData.get('name'),
+                    email: formData.get('email'),
+                    phone: formData.get('phone'),
+                    address: formData.get('address'),
+                    waste_type: formData.get('waste-type'),
+                    weight: parseFloat(formData.get('weight')),
+                    reward_preference: formData.get('reward-preference'),
+                    submission_date: new Date().toISOString(),
+                    status: 'Pending Collection'
+                };
+                
+                if (window.dataSdk) {
+                    const result = await window.dataSdk.create(submissionData);
+                    
+                    if (result.isOk) {
+                        // Show success message
+                        document.getElementById('success-message').classList.remove('hidden');
+                        event.target.reset();
+                        
+                        // Hide success message after 5 seconds
+                        setTimeout(() => {
+                            document.getElementById('success-message').classList.add('hidden');
+                        }, 5000);
+                    } else {
+                        showInlineMessage('submit', 'Failed to submit your request. Please try again.', 'error');
+                    }
+                } else {
+                    // Fallback for when SDK is not available
+                    document.getElementById('success-message').classList.remove('hidden');
+                    event.target.reset();
+                    
+                    setTimeout(() => {
+                        document.getElementById('success-message').classList.add('hidden');
+                    }, 5000);
+                }
+            } catch (error) {
+                showInlineMessage('submit', 'An error occurred. Please try again.', 'error');
+            } finally {
+                // Reset button state
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            }
+        }
+
+        // Contact form handler
+        function handleContactSubmission(event) {
+            event.preventDefault();
+            
+            // Show success message
+            document.getElementById('contact-success').classList.remove('hidden');
+            event.target.reset();
+            
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                document.getElementById('contact-success').classList.add('hidden');
+            }, 5000);
+        }
+
+        // Utility functions
+        function showInlineMessage(sectionId, message, type = 'success') {
+            const section = document.getElementById(sectionId);
+            const existingMessage = section.querySelector('.inline-message');
+            
+            if (existingMessage) {
+                existingMessage.remove();
+            }
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `inline-message mt-4 p-4 rounded-md text-center ${
+                type === 'error' ? 'bg-red-100 border border-red-400 text-red-700' : 'bg-green-100 border border-green-400 text-green-700'
+            }`;
+            messageDiv.textContent = message;
+            
+            section.appendChild(messageDiv);
+            
+            setTimeout(() => {
+                messageDiv.remove();
+            }, 5000);
+        }
+
+        function openWhatsApp() {
+            const phoneNumber = window.elementSdk?.config?.helpline_number || defaultConfig.helpline_number;
+            const message = "Hi! I need help with waste collection.";
+            const whatsappUrl = `https://wa.me/${phoneNumber.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+            
+            // Form event listeners
+            document.getElementById('waste-form').addEventListener('submit', handleWasteSubmission);
+            document.getElementById('contact-form').addEventListener('submit', handleContactSubmission);
+            
+            // Show home section by default
+            showSection('home');
+        });
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'993fc69ef0453226',t:'MTc2MTM3NDk4Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
